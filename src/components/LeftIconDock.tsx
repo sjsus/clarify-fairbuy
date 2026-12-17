@@ -1,0 +1,173 @@
+import React from 'react';
+import {
+  Compass,
+  Sparkles,
+  MessageSquarePlus,
+  Radar,
+  Factory,
+  Plus,
+  ShieldCheck,
+  Eye,
+  EyeOff,
+  PanelRight,
+} from 'lucide-react';
+import { PageId } from '../types';
+
+interface LeftIconDockProps {
+  activePage: PageId;
+  onNavigate: (page: PageId) => void;
+  focusReading: boolean;
+  onToggleFocusReading: () => void;
+  onOpenProfileDrawer: () => void;
+  onQuickCreate: () => void;
+  copilotOpen: boolean;
+  onToggleCopilot: () => void;
+}
+
+const CONSUMER_ITEMS: { id: PageId; label: string; icon: React.ReactNode }[] = [
+  { id: 'home', label: '工作台总览', icon: <Compass className="w-[18px] h-[18px]" /> },
+  { id: 'decision', label: 'AI 决策台', icon: <Sparkles className="w-[18px] h-[18px]" /> },
+  { id: 'square', label: '需求共创广场', icon: <MessageSquarePlus className="w-[18px] h-[18px]" /> },
+];
+
+const ECOSYSTEM_ITEMS: { id: PageId; label: string; icon: React.ReactNode }[] = [
+  { id: 'radar', label: '区域缺口雷达', icon: <Radar className="w-[18px] h-[18px]" /> },
+  { id: 'b2b', label: 'B 端供给看板', icon: <Factory className="w-[18px] h-[18px]" /> },
+];
+
+export const LeftIconDock: React.FC<LeftIconDockProps> = ({
+  activePage,
+  onNavigate,
+  focusReading,
+  onToggleFocusReading,
+  onOpenProfileDrawer,
+  onQuickCreate,
+  copilotOpen,
+  onToggleCopilot,
+}) => {
+  const renderIconBtn = (item: { id: PageId; label: string; icon: React.ReactNode }) => {
+    const active = activePage === item.id;
+    return (
+      <button
+        key={item.id}
+        onClick={() => onNavigate(item.id)}
+        className={`group relative w-11 h-11 rounded-2xl flex items-center justify-center transition-all duration-200 cursor-pointer ${
+          active
+            ? 'bg-gradient-to-br from-[#6366F1] to-[#0EA5E9] text-white shadow-[0_0_22px_rgba(99,102,241,0.55)] scale-[1.03]'
+            : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.08]'
+        }`}
+        aria-label={item.label}
+      >
+        {item.icon}
+        {/* Sleek Hover Tooltip */}
+        <span className="pointer-events-none opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-0 transition-all duration-150 absolute left-14 z-50 px-2.5 py-1 rounded-lg bg-[#0C101A]/95 border border-white/15 text-[11px] font-medium text-[#F8FAFC] whitespace-nowrap shadow-xl">
+          {item.label}
+        </span>
+      </button>
+    );
+  };
+
+  return (
+    <>
+      {/* Desktop Slim Vertical Icon Rail (Reference Layout Left Pane) */}
+      <aside className="hidden md:flex flex-col items-center justify-between w-[74px] shrink-0 py-5 border-r border-white/[0.09] bg-[#090C14]/55 backdrop-blur-xl select-none z-30">
+        {/* Top Glowing Brand Mark */}
+        <div className="flex flex-col items-center gap-6">
+          <button
+            onClick={() => onNavigate('home')}
+            className="group relative w-11 h-11 rounded-2xl bg-gradient-to-br from-[#6366F1] via-[#818CF8] to-[#38BDF8] text-white flex items-center justify-center shadow-[0_0_28px_rgba(99,102,241,0.6)] hover:scale-105 transition-transform cursor-pointer"
+            title="明衡 · Clarify"
+          >
+            <span className="font-display font-bold text-lg leading-none">衡</span>
+          </button>
+
+          {/* Primary C-End Navigation Icons */}
+          <div className="flex flex-col items-center gap-2">
+            {CONSUMER_ITEMS.map(renderIconBtn)}
+          </div>
+
+          <div className="w-6 h-px bg-white/12" />
+
+          {/* Data & Supply Ecosystem Icons */}
+          <div className="flex flex-col items-center gap-2">
+            {ECOSYSTEM_ITEMS.map(renderIconBtn)}
+          </div>
+        </div>
+
+        {/* Bottom Quick Action & Utility Stack */}
+        <div className="flex flex-col items-center gap-2.5">
+          <button
+            onClick={onQuickCreate}
+            className="group relative w-10 h-10 rounded-full bg-gradient-to-br from-[#6366F1] to-[#38BDF8] text-white flex items-center justify-center shadow-[0_0_20px_rgba(56,189,248,0.45)] hover:scale-105 transition-transform cursor-pointer"
+            aria-label="发起新需求 / 共创"
+          >
+            <Plus className="w-5 h-5" />
+            <span className="pointer-events-none opacity-0 group-hover:opacity-100 absolute left-13 z-50 px-2.5 py-1 rounded-lg bg-[#0C101A]/95 border border-white/15 text-[11px] font-medium text-[#F8FAFC] whitespace-nowrap shadow-xl">
+              快速发起解码 / 共创
+            </span>
+          </button>
+
+          <button
+            onClick={onToggleCopilot}
+            className={`group relative w-10 h-10 rounded-2xl flex items-center justify-center transition-colors cursor-pointer ${
+              copilotOpen
+                ? 'bg-white/[0.1] text-[#38BDF8]'
+                : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.06]'
+            }`}
+            aria-label="切换右侧 AI 管家栏"
+          >
+            <PanelRight className="w-4 h-4" />
+            <span className="pointer-events-none opacity-0 group-hover:opacity-100 absolute left-13 z-50 px-2.5 py-1 rounded-lg bg-[#0C101A]/95 border border-white/15 text-[11px] font-medium text-[#F8FAFC] whitespace-nowrap shadow-xl">
+              {copilotOpen ? '收起右侧管家栏' : '展开右侧管家栏'}
+            </span>
+          </button>
+
+          <button
+            onClick={onToggleFocusReading}
+            className={`group relative w-10 h-10 rounded-2xl flex items-center justify-center transition-colors cursor-pointer ${
+              focusReading
+                ? 'bg-[#2DD4BF]/15 text-[#2DD4BF]'
+                : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.06]'
+            }`}
+            aria-label="专注阅读模式"
+          >
+            {focusReading ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            <span className="pointer-events-none opacity-0 group-hover:opacity-100 absolute left-13 z-50 px-2.5 py-1 rounded-lg bg-[#0C101A]/95 border border-white/15 text-[11px] font-medium text-[#F8FAFC] whitespace-nowrap shadow-xl">
+              {focusReading ? '专注护眼中' : '专注阅读护眼'}
+            </span>
+          </button>
+
+          <button
+            onClick={onOpenProfileDrawer}
+            className="group relative w-10 h-10 rounded-2xl text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.06] flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="档案与治理中心"
+          >
+            <ShieldCheck className="w-4 h-4 text-[#818CF8]" />
+            <span className="pointer-events-none opacity-0 group-hover:opacity-100 absolute left-13 z-50 px-2.5 py-1 rounded-lg bg-[#0C101A]/95 border border-white/15 text-[11px] font-medium text-[#F8FAFC] whitespace-nowrap shadow-xl">
+              档案与治理设置
+            </span>
+          </button>
+        </div>
+      </aside>
+
+      {/* Mobile Floating Bottom Dock */}
+      <nav className="md:hidden fixed bottom-3 left-3 right-3 z-40 glass-panel-strong rounded-2xl px-2 py-2 flex items-center justify-around">
+        {[...CONSUMER_ITEMS, ...ECOSYSTEM_ITEMS].map((item) => {
+          const active = activePage === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => onNavigate(item.id)}
+              className={`flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[10px] font-medium transition-all ${
+                active ? 'bg-[#6366F1] text-white' : 'text-[#94A3B8]'
+              }`}
+            >
+              {item.icon}
+              <span>{item.label.slice(0, 4)}</span>
+            </button>
+          );
+        })}
+      </nav>
+    </>
+  );
+};
