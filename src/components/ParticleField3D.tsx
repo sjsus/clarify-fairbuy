@@ -12,7 +12,7 @@ interface Particle {
   phase: number;
 }
 
-const COLORS = ['#818CF8', '#38BDF8', '#2DD4BF', '#A5B4FC', '#F8FAFC'];
+const COLORS = ['#E2E8F0', '#94A3B8', '#38BDF8', '#60A5FA', '#F8FAFC'];
 
 interface ParticleField3DProps {
   dimmed?: boolean;
@@ -177,7 +177,7 @@ export const ParticleField3D: React.FC<ParticleField3DProps> = ({
           const cDistSq = cdx * cdx + cdy * cdy;
           if (cDistSq < CURSOR_LINK_DIST * CURSOR_LINK_DIST) {
             const cRatio = 1 - Math.sqrt(cDistSq) / CURSOR_LINK_DIST;
-            ctx.strokeStyle = `rgba(56, 189, 248, ${cRatio * a.alpha * 0.5})`;
+            ctx.strokeStyle = `rgba(56, 189, 248, ${cRatio * a.alpha * 0.42})`;
             ctx.beginPath();
             ctx.moveTo(a.sx, a.sy);
             ctx.lineTo(pointerPxX, pointerPxY);
@@ -194,7 +194,7 @@ export const ParticleField3D: React.FC<ParticleField3DProps> = ({
           const distSq = dx * dx + dy * dy;
           if (distSq < LINK_DIST * LINK_DIST) {
             const ratio = 1 - Math.sqrt(distSq) / LINK_DIST;
-            ctx.strokeStyle = `rgba(129, 140, 248, ${ratio * Math.min(a.alpha, b.alpha) * 0.34})`;
+            ctx.strokeStyle = `rgba(148, 163, 184, ${ratio * Math.min(a.alpha, b.alpha) * 0.28})`;
             ctx.beginPath();
             ctx.moveTo(a.sx, a.sy);
             ctx.lineTo(b.sx, b.sy);

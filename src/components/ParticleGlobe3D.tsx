@@ -90,10 +90,10 @@ export const ParticleGlobe3D: React.FC<{ size?: number }> = ({ size = 240 }) => 
 
       ctx.clearRect(0, 0, size, size);
 
-      // Multi-layer core atmospheric glow
+      // Multi-layer core atmospheric glow (restrained Glacier Ice & Silver)
       const grad = ctx.createRadialGradient(cx, cy, radius * 0.08, cx, cy, radius * 1.4);
-      grad.addColorStop(0, 'rgba(99, 102, 241, 0.38)');
-      grad.addColorStop(0.5, 'rgba(56, 189, 248, 0.14)');
+      grad.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
+      grad.addColorStop(0.5, 'rgba(96, 165, 250, 0.09)');
       grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = grad;
       ctx.beginPath();
@@ -169,12 +169,12 @@ export const ParticleGlobe3D: React.FC<{ size?: number }> = ({ size = 240 }) => 
 
         ctx.globalAlpha = depthAlpha;
         ctx.fillStyle = p.satellite
-          ? '#2DD4BF'
-          : p.accent
           ? '#38BDF8'
+          : p.accent
+          ? '#60A5FA'
           : p.z > 0.35
           ? '#F8FAFC'
-          : '#818CF8';
+          : '#94A3B8';
         ctx.beginPath();
         ctx.arc(p.sx, p.sy, dotR, 0, Math.PI * 2);
         ctx.fill();

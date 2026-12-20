@@ -22,6 +22,7 @@ interface LeftIconDockProps {
   onQuickCreate: () => void;
   copilotOpen: boolean;
   onToggleCopilot: () => void;
+  savedCount: number;
 }
 
 const CONSUMER_ITEMS: { id: PageId; label: string; icon: React.ReactNode }[] = [
@@ -44,6 +45,7 @@ export const LeftIconDock: React.FC<LeftIconDockProps> = ({
   onQuickCreate,
   copilotOpen,
   onToggleCopilot,
+  savedCount,
 }) => {
   const renderIconBtn = (item: { id: PageId; label: string; icon: React.ReactNode }) => {
     const active = activePage === item.id;
@@ -51,16 +53,15 @@ export const LeftIconDock: React.FC<LeftIconDockProps> = ({
       <button
         key={item.id}
         onClick={() => onNavigate(item.id)}
-        className={`group relative w-11 h-11 rounded-2xl flex items-center justify-center transition-all duration-200 cursor-pointer ${
+        className={`group relative w-11 h-11 rounded-2xl flex items-center justify-center transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer ${
           active
-            ? 'bg-gradient-to-br from-[#6366F1] to-[#0EA5E9] text-white shadow-[0_0_22px_rgba(99,102,241,0.55)] scale-[1.03]'
-            : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.08]'
+            ? 'bg-[#F5F7FA] text-[#0A0C10] shadow-[0_6px_20px_-4px_rgba(245,247,250,0.35)]'
+            : 'text-[#8E98A8] hover:text-[#F5F7FA] hover:bg-white/[0.07]'
         }`}
         aria-label={item.label}
       >
         {item.icon}
-        {/* Sleek Hover Tooltip */}
-        <span className="pointer-events-none opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-0 transition-all duration-150 absolute left-14 z-50 px-2.5 py-1 rounded-lg bg-[#0C101A]/95 border border-white/15 text-[11px] font-medium text-[#F8FAFC] whitespace-nowrap shadow-xl">
+        <span className="pointer-events-none opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-0 transition-all duration-150 absolute left-14 z-50 px-2.5 py-1 rounded-lg bg-[#11141C]/95 border border-white/[0.12] text-[11px] font-medium text-[#F5F7FA] whitespace-nowrap shadow-xl">
           {item.label}
         </span>
       </button>
@@ -69,16 +70,17 @@ export const LeftIconDock: React.FC<LeftIconDockProps> = ({
 
   return (
     <>
-      {/* Desktop Slim Vertical Icon Rail (Reference Layout Left Pane) */}
-      <aside className="hidden md:flex flex-col items-center justify-between w-[74px] shrink-0 py-5 border-r border-white/[0.09] bg-[#090C14]/55 backdrop-blur-xl select-none z-30">
-        {/* Top Glowing Brand Mark */}
+      {/* Desktop Slim Vertical Icon Rail */}
+      <aside className="hidden md:flex flex-col items-center justify-between w-[72px] shrink-0 py-5 border-r border-white/[0.08] bg-[#0B0E15]/60 backdrop-blur-xl select-none z-30">
+        {/* Top Precision Architectural Brand Mark */}
         <div className="flex flex-col items-center gap-6">
           <button
             onClick={() => onNavigate('home')}
-            className="group relative w-11 h-11 rounded-2xl bg-gradient-to-br from-[#6366F1] via-[#818CF8] to-[#38BDF8] text-white flex items-center justify-center shadow-[0_0_28px_rgba(99,102,241,0.6)] hover:scale-105 transition-transform cursor-pointer"
+            className="group relative w-11 h-11 rounded-2xl bg-[#141924] border border-white/[0.16] text-[#F5F7FA] flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_8px_20px_-8px_rgba(0,0,0,0.8)] hover:border-[#38BDF8]/60 transition-all cursor-pointer"
             title="明衡 · Clarify"
           >
             <span className="font-display font-bold text-lg leading-none">衡</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] absolute top-1.5 right-1.5 shadow-[0_0_8px_#38BDF8]" />
           </button>
 
           {/* Primary C-End Navigation Icons */}
@@ -86,7 +88,7 @@ export const LeftIconDock: React.FC<LeftIconDockProps> = ({
             {CONSUMER_ITEMS.map(renderIconBtn)}
           </div>
 
-          <div className="w-6 h-px bg-white/12" />
+          <div className="w-5 h-px bg-white/[0.1]" />
 
           {/* Data & Supply Ecosystem Icons */}
           <div className="flex flex-col items-center gap-2">
@@ -94,16 +96,16 @@ export const LeftIconDock: React.FC<LeftIconDockProps> = ({
           </div>
         </div>
 
-        {/* Bottom Quick Action & Utility Stack */}
+        {/* Bottom Utility Stack */}
         <div className="flex flex-col items-center gap-2.5">
           <button
             onClick={onQuickCreate}
-            className="group relative w-10 h-10 rounded-full bg-gradient-to-br from-[#6366F1] to-[#38BDF8] text-white flex items-center justify-center shadow-[0_0_20px_rgba(56,189,248,0.45)] hover:scale-105 transition-transform cursor-pointer"
-            aria-label="发起新需求 / 共创"
+            className="group relative w-10 h-10 rounded-full btn-primary-crisp flex items-center justify-center cursor-pointer"
+            aria-label="发起新决策解码"
           >
             <Plus className="w-5 h-5" />
-            <span className="pointer-events-none opacity-0 group-hover:opacity-100 absolute left-13 z-50 px-2.5 py-1 rounded-lg bg-[#0C101A]/95 border border-white/15 text-[11px] font-medium text-[#F8FAFC] whitespace-nowrap shadow-xl">
-              快速发起解码 / 共创
+            <span className="pointer-events-none opacity-0 group-hover:opacity-100 absolute left-13 z-50 px-2.5 py-1 rounded-lg bg-[#11141C]/95 border border-white/[0.12] text-[11px] font-medium text-[#F5F7FA] whitespace-nowrap shadow-xl">
+              新建消费决策解码
             </span>
           </button>
 
@@ -111,13 +113,13 @@ export const LeftIconDock: React.FC<LeftIconDockProps> = ({
             onClick={onToggleCopilot}
             className={`group relative w-10 h-10 rounded-2xl flex items-center justify-center transition-colors cursor-pointer ${
               copilotOpen
-                ? 'bg-white/[0.1] text-[#38BDF8]'
-                : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.06]'
+                ? 'bg-white/[0.09] text-[#F5F7FA]'
+                : 'text-[#8E98A8] hover:text-[#F5F7FA] hover:bg-white/[0.06]'
             }`}
             aria-label="切换右侧 AI 管家栏"
           >
             <PanelRight className="w-4 h-4" />
-            <span className="pointer-events-none opacity-0 group-hover:opacity-100 absolute left-13 z-50 px-2.5 py-1 rounded-lg bg-[#0C101A]/95 border border-white/15 text-[11px] font-medium text-[#F8FAFC] whitespace-nowrap shadow-xl">
+            <span className="pointer-events-none opacity-0 group-hover:opacity-100 absolute left-13 z-50 px-2.5 py-1 rounded-lg bg-[#11141C]/95 border border-white/[0.12] text-[11px] font-medium text-[#F5F7FA] whitespace-nowrap shadow-xl">
               {copilotOpen ? '收起右侧管家栏' : '展开右侧管家栏'}
             </span>
           </button>
@@ -126,25 +128,30 @@ export const LeftIconDock: React.FC<LeftIconDockProps> = ({
             onClick={onToggleFocusReading}
             className={`group relative w-10 h-10 rounded-2xl flex items-center justify-center transition-colors cursor-pointer ${
               focusReading
-                ? 'bg-[#2DD4BF]/15 text-[#2DD4BF]'
-                : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.06]'
+                ? 'bg-[#10B981]/15 text-[#10B981]'
+                : 'text-[#8E98A8] hover:text-[#F5F7FA] hover:bg-white/[0.06]'
             }`}
-            aria-label="专注阅读模式"
+            aria-label="专注阅读护眼"
           >
             {focusReading ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-            <span className="pointer-events-none opacity-0 group-hover:opacity-100 absolute left-13 z-50 px-2.5 py-1 rounded-lg bg-[#0C101A]/95 border border-white/15 text-[11px] font-medium text-[#F8FAFC] whitespace-nowrap shadow-xl">
+            <span className="pointer-events-none opacity-0 group-hover:opacity-100 absolute left-13 z-50 px-2.5 py-1 rounded-lg bg-[#11141C]/95 border border-white/[0.12] text-[11px] font-medium text-[#F5F7FA] whitespace-nowrap shadow-xl">
               {focusReading ? '专注护眼中' : '专注阅读护眼'}
             </span>
           </button>
 
           <button
             onClick={onOpenProfileDrawer}
-            className="group relative w-10 h-10 rounded-2xl text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.06] flex items-center justify-center transition-colors cursor-pointer"
-            aria-label="档案与治理中心"
+            className="group relative w-10 h-10 rounded-2xl text-[#8E98A8] hover:text-[#F5F7FA] hover:bg-white/[0.06] flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="档案、收藏与治理"
           >
-            <ShieldCheck className="w-4 h-4 text-[#818CF8]" />
-            <span className="pointer-events-none opacity-0 group-hover:opacity-100 absolute left-13 z-50 px-2.5 py-1 rounded-lg bg-[#0C101A]/95 border border-white/15 text-[11px] font-medium text-[#F8FAFC] whitespace-nowrap shadow-xl">
-              档案与治理设置
+            <ShieldCheck className="w-4 h-4" />
+            {savedCount > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-[#38BDF8] text-[#0A0C10] text-[9px] font-mono-data font-bold flex items-center justify-center">
+                {savedCount}
+              </span>
+            )}
+            <span className="pointer-events-none opacity-0 group-hover:opacity-100 absolute left-13 z-50 px-2.5 py-1 rounded-lg bg-[#11141C]/95 border border-white/[0.12] text-[11px] font-medium text-[#F5F7FA] whitespace-nowrap shadow-xl">
+              收藏、档案与治理
             </span>
           </button>
         </div>
@@ -159,7 +166,7 @@ export const LeftIconDock: React.FC<LeftIconDockProps> = ({
               key={item.id}
               onClick={() => onNavigate(item.id)}
               className={`flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[10px] font-medium transition-all ${
-                active ? 'bg-[#6366F1] text-white' : 'text-[#94A3B8]'
+                active ? 'bg-[#F5F7FA] text-[#0A0C10]' : 'text-[#8E98A8]'
               }`}
             >
               {item.icon}

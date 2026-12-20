@@ -50,14 +50,14 @@ export const TiltGlassCard: React.FC<TiltGlassCardProps> = ({
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       style={style}
-      className={`relative overflow-hidden transition-transform duration-200 ease-out will-change-transform glass-panel ${className}`}
+      className={`relative overflow-hidden transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform glass-panel ${className}`}
     >
-      {/* Dynamic mouse spotlight shimmer */}
+      {/* Dynamic subtle silver-glacier specular reflection */}
       <div
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: spot.visible ? 1 : 0,
-          background: `radial-gradient(360px circle at ${spot.x}% ${spot.y}%, rgba(99, 102, 241, 0.18), rgba(56, 189, 248, 0.06) 45%, transparent 70%)`,
+          background: `radial-gradient(340px circle at ${spot.x}% ${spot.y}%, rgba(255, 255, 255, 0.085), rgba(56, 189, 248, 0.04) 45%, transparent 72%)`,
         }}
       />
       <div className="relative z-10 h-full">{children}</div>

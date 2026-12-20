@@ -76,8 +76,8 @@ export const HoloMesh3D: React.FC<HoloMesh3DProps> = ({ width = 260, height = 16
 
       // Ambient core glow
       const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, scaleBase * 1.45);
-      glow.addColorStop(0, 'rgba(99, 102, 241, 0.28)');
-      glow.addColorStop(0.5, 'rgba(56, 189, 248, 0.10)');
+      glow.addColorStop(0, 'rgba(56, 189, 248, 0.20)');
+      glow.addColorStop(0.5, 'rgba(148, 163, 184, 0.08)');
       glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
@@ -118,15 +118,15 @@ export const HoloMesh3D: React.FC<HoloMesh3DProps> = ({ width = 260, height = 16
 
           ctx.strokeStyle =
             i % 3 === 0
-              ? `rgba(56, 189, 248, ${depthA * 0.45})`
-              : `rgba(129, 140, 248, ${depthA * 0.32})`;
+              ? `rgba(56, 189, 248, ${depthA * 0.44})`
+              : `rgba(226, 232, 240, ${depthA * 0.24})`;
 
           ctx.beginPath();
           ctx.moveTo(a.sx, a.sy);
           ctx.lineTo(b.sx, b.sy);
           ctx.stroke();
 
-          ctx.strokeStyle = `rgba(45, 212, 191, ${depthA * 0.22})`;
+          ctx.strokeStyle = `rgba(96, 165, 250, ${depthA * 0.18})`;
           ctx.beginPath();
           ctx.moveTo(a.sx, a.sy);
           ctx.lineTo(c.sx, c.sy);
@@ -139,7 +139,7 @@ export const HoloMesh3D: React.FC<HoloMesh3DProps> = ({ width = 260, height = 16
         const p = proj[i];
         const alpha = Math.max(0.15, Math.min(1, (p.z + 1.4) / 2.4));
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = i % 6 === 0 ? '#38BDF8' : '#A5B4FC';
+        ctx.fillStyle = i % 6 === 0 ? '#38BDF8' : '#E2E8F0';
         ctx.beginPath();
         ctx.arc(p.sx, p.sy, 1.3 * p.persp, 0, Math.PI * 2);
         ctx.fill();

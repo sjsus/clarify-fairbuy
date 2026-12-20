@@ -22,7 +22,6 @@ export const GlowingWaveChart: React.FC = () => {
   const [activeIdx, setActiveIdx] = useState<number>(3);
   const maxVal = 920;
 
-  // Build smooth SVG wave curve connecting bar peaks
   const pts = WEEK_DATA.map((d, i) => {
     const x = 8 + i * 14;
     const y = 76 - (d.signals / maxVal) * 58;
@@ -42,57 +41,54 @@ export const GlowingWaveChart: React.FC = () => {
     <div className="glass-panel-strong rounded-3xl p-5 relative overflow-hidden">
       <div className="flex items-center justify-between gap-2 mb-3">
         <div>
-          <div className="text-[11px] font-mono-data uppercase tracking-wider text-[#818CF8]">
-            REALTIME DEHYDRATION FLOW
-          </div>
-          <h3 className="font-display text-base font-semibold text-[#F8FAFC] mt-0.5">
-            全网口碑脱水与区域缺口捕获趋势
+          <h3 className="font-display text-sm sm:text-base font-semibold text-[#F5F7FA]">
+            近 7 日口碑脱水与区域缺口捕获趋势
           </h3>
+          <p className="text-[11px] text-[#8E98A8] mt-0.5">
+            悬停柱体查看当日假评过滤与未满足信号量
+          </p>
         </div>
-        <div className="px-3 py-1 rounded-full bg-[#06070A]/80 border border-[#6366F1]/40 text-[11px] font-mono-data text-[#F8FAFC] inline-flex items-center gap-1 shadow-[0_0_16px_rgba(99,102,241,0.3)]">
+        <div className="px-3 py-1 rounded-full bg-[#0A0C10]/85 border border-white/[0.12] text-[11px] font-mono-data text-[#F5F7FA] inline-flex items-center gap-1">
           <span>{active.label}</span>
-          <ArrowUpRight className="w-3 h-3 text-[#2DD4BF]" />
+          <ArrowUpRight className="w-3 h-3 text-[#38BDF8]" />
         </div>
       </div>
 
       {/* Wave + Pill-Bar Interactive Canvas */}
-      <div className="relative h-40 w-full mt-2 select-none">
+      <div className="relative h-36 w-full mt-2 select-none">
         <svg viewBox="0 0 100 88" preserveAspectRatio="none" className="w-full h-full overflow-visible">
           <defs>
             <linearGradient id="waveLineGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#6366F1" />
-              <stop offset="50%" stopColor="#38BDF8" />
-              <stop offset="100%" stopColor="#2DD4BF" />
+              <stop offset="0%" stopColor="#94A3B8" />
+              <stop offset="55%" stopColor="#38BDF8" />
+              <stop offset="100%" stopColor="#10B981" />
             </linearGradient>
             <linearGradient id="waveAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#6366F1" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="#6366F1" stopOpacity="0" />
+              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="barActive" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#818CF8" />
+              <stop offset="0%" stopColor="#F5F7FA" />
               <stop offset="100%" stopColor="#38BDF8" />
             </linearGradient>
             <linearGradient id="barNormal" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="rgba(148,163,184,0.45)" />
-              <stop offset="100%" stopColor="rgba(99,102,241,0.18)" />
+              <stop offset="0%" stopColor="rgba(148,163,184,0.34)" />
+              <stop offset="100%" stopColor="rgba(148,163,184,0.08)" />
             </linearGradient>
           </defs>
 
-          {/* Soft Wave Area */}
           <path
             d={`${wavePath} L ${pts[pts.length - 1].x} 80 L ${pts[0].x} 80 Z`}
             fill="url(#waveAreaGrad)"
           />
-          {/* Luminous Spline Line */}
           <path
             d={wavePath}
             fill="none"
             stroke="url(#waveLineGrad)"
-            strokeWidth="0.9"
+            strokeWidth="0.85"
             strokeLinecap="round"
           />
 
-          {/* Interactive Pill Bars */}
           {WEEK_DATA.map((d, i) => {
             const pt = pts[i];
             const barH = 78 - pt.y;
@@ -105,11 +101,11 @@ export const GlowingWaveChart: React.FC = () => {
                 className="cursor-pointer"
               >
                 <rect
-                  x={pt.x - 1.9}
+                  x={pt.x - 1.8}
                   y={pt.y}
-                  width={3.8}
+                  width={3.6}
                   height={Math.max(6, barH)}
-                  rx={1.9}
+                  rx={1.8}
                   fill={isSelected ? 'url(#barActive)' : 'url(#barNormal)'}
                   className="transition-all duration-300"
                 />
@@ -117,9 +113,9 @@ export const GlowingWaveChart: React.FC = () => {
                   <circle
                     cx={pt.x}
                     cy={pt.y}
-                    r={1.9}
-                    fill="#F8FAFC"
-                    stroke="#6366F1"
+                    r={1.8}
+                    fill="#FFFFFF"
+                    stroke="#38BDF8"
                     strokeWidth="0.7"
                   />
                 )}
@@ -128,7 +124,6 @@ export const GlowingWaveChart: React.FC = () => {
           })}
         </svg>
 
-        {/* X Axis Labels */}
         <div className="flex justify-between px-[5%] -mt-2 text-[10px] font-mono-data">
           {WEEK_DATA.map((d, i) => (
             <button
@@ -136,7 +131,7 @@ export const GlowingWaveChart: React.FC = () => {
               type="button"
               onClick={() => setActiveIdx(i)}
               className={`transition-colors cursor-pointer ${
-                i === activeIdx ? 'text-[#F8FAFC] font-semibold' : 'text-[#94A3B8]/65'
+                i === activeIdx ? 'text-[#F5F7FA] font-semibold' : 'text-[#8E98A8]/70'
               }`}
             >
               {d.day}
