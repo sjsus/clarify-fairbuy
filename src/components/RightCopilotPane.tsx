@@ -233,13 +233,13 @@ export const RightCopilotPane: React.FC<RightCopilotPaneProps> = ({
         </div>
       </div>
 
-      {/* Bottom Chat Input */}
+      {/* Bottom Chat Input (extra bottom clearance on desktop so hosting badges never overlap send button) */}
       <form
         onSubmit={(e) => {
           e.preventDefault();
           handleSend();
         }}
-        className="p-3.5 border-t border-white/[0.08] bg-[#080A0F]/45 shrink-0"
+        className="px-3.5 pt-3.5 pb-12 xl:pb-12 border-t border-white/[0.08] bg-[#080A0F]/45 shrink-0"
       >
         <div className="flex items-center gap-2">
           <input
